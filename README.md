@@ -1,40 +1,56 @@
 # Shunya (शून्य)
 
-Personal portfolio and research site for Machiraju Karthikeya — computational quantum physics, quantum simulation of lattice gauge theories, and non-equilibrium many-body dynamics.
+Karthikeya Machiraju's site: papers, work and teaching, on a chalkboard that runs real quantum dynamics.
 
 Live at [0shunya0.github.io](https://0shunya0.github.io).
 
-## Stack
+## Edit it
 
-- [Next.js 15](https://nextjs.org/) (App Router, static export)
-- React 19
-- Tailwind CSS v4
-- TypeScript
+- **Facts, papers, jobs, links:** `lib/content.ts`. Nothing else needs touching.
+- **Course notes page:** `COURSES` in `lib/content.ts`
+- **Personal page (temple drawings, bike, books):** `app/personal/page.tsx`
+- **String breaking note:** `app/notes/string-breaking/page.tsx`
+- **CV:** `public/Karthikeya_Machiraju_CV.pdf` (the public version, no phone number)
 
-## Development
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # static export in ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
 
-## Build
+## How it works
+
+- `lib/string-scene.ts`: the 3D string on the front page (three.js, loaded after the text). Every grain reads its height from the live simulation. `components/string-board.tsx` is the flat version, used on the note and where WebGL 2 is missing.
+- `lib/physics.ts`: exact state-vector dynamics. The lattice Schwinger model (18 sites, second-order Trotter) and a disordered kicked Ising ring (10 spins).
+- `lib/chalk.ts`: one shared WebGL context that turns any flat drawing into chalk on slate.
+- `components/slate.tsx`: the board shader, and the chalk visitors draw with.
+- `lib/bike.ts`: the bike, drawn in millimetres. `components/rider.tsx` rides it along the ledge as you scroll the Personal page, and `components/parked-bike.tsx` is the big one with the working headlight.
+- `lib/engine.ts`: the engine sound, built from the firing order of a 270-degree twin. Plays only on a click.
+- `components/chalk-text.tsx`: headings stay real, selectable text, with chalk letters drawn over them. The letters are [Jaini](https://github.com/EkType/Jaini), a reed-pen face by Ek Type.
+- `components/lettering.tsx`: the Kannada lettering, in three hands. The shapes in `lib/lettering.json` are drawn by `scripts/lettering.py`, starting from open fonts.
+- `lib/carving.ts`: star plans, turned pillars and scroll friezes, drawn from rules after Hoysala stone.
+- `lib/nataraja-scene.ts`: the bronze on the Personal page, redrawn in chalk for every angle. Its model, `public/nataraja.bin`, is built by `scripts/nataraja.py`.
+
+Without WebGL the site falls back to plain lettering. It respects reduced-motion settings.
+
+## Check the physics
 
 ```bash
-npm run build
+node --experimental-strip-types scripts/string-data.mts string-raw.json
+python scripts/check_string.py string-raw.json    # needs numpy
 ```
 
-Produces a static export in `./out` (`next.config.mjs` sets `output: 'export'`).
+This compares the browser code with a full diagonalization on 8 sites. The error should fall by 4 each time the step halves.
 
-## Deployment
+## Security
 
-Deploys to GitHub Pages automatically on every push to `main` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The workflow can also be triggered manually from the Actions tab (`workflow_dispatch`).
+- `scripts/csp.mjs` runs after every build and writes a Content Security Policy into each page. If you add a script, font or service from another site, add its address there or the browser will block it.
+- The deploy steps are pinned to exact commits, and packages install from the lock file. Dependabot opens one update pull request a month.
 
-## Structure
+## Visitors
 
-- `app/` — pages (home, `/teaching`)
-- `components/` — page sections (hero, projects/research, about, experience, skills, contact) and the trimmed set of shadcn/ui primitives actually in use (`button`, `input`, `textarea`)
-- `public/` — static assets: CV, teaching-note PDFs
-- `lib/` — shared utilities
+[Umami Cloud](https://cloud.umami.is) counts visits, plus clicks on the CV, arXiv, code and contact links.

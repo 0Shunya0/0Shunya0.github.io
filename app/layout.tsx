@@ -1,94 +1,52 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Inter, JetBrains_Mono, Patrick_Hand_SC, Merriweather } from "next/font/google"
-import localFont from "next/font/local"
+import type { Metadata, Viewport } from "next"
 import Script from "next/script"
+import type { ReactNode } from "react"
+// Self-hosted fonts: the build never has to reach Google.
+import "@fontsource/jaini/400.css"
+import "@fontsource/akaya-telivigala/telugu-400.css"
+import "@fontsource/akaya-kanadaka/kannada-400.css"
+import "@fontsource/kalam/400.css"
+import "@fontsource/kalam/700.css"
+import "@fontsource/alegreya-sans/400.css"
+import "@fontsource/alegreya-sans/400-italic.css"
+import "@fontsource/alegreya-sans/500.css"
+import "@fontsource/alegreya-sans/700.css"
 import "./globals.css"
 
-// Umami Cloud analytics (public ID, not a secret). Only loaded in production builds.
+// Umami Cloud visitor stats: log in at https://cloud.umami.is to see them.
+// The ID is public, not a secret. It only counts visits to the live site, never localhost.
 const umamiWebsiteId = "b41dd33b-787f-49c8-a684-cb9bd0b25293"
-const enableAnalytics = process.env.NODE_ENV === "production"
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains",
-})
-
-const patrickHandSC = Patrick_Hand_SC({
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-chalk",
-})
-
-// Self-hosted: Google Fonts now serves Caveat from extensionless URLs, which
-// crashes next/font/google at build time. Source: @fontsource-variable/caveat (OFL-1.1).
-const caveat = localFont({
-  src: "./fonts/caveat-latin-wght.woff2",
-  weight: "400 700",
-  display: "swap",
-  variable: "--font-handwritten",
-})
-
-const merriweather = Merriweather({
-  weight: ["300", "400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-serif",
-})
+const description =
+  "Karthikeya Machiraju simulates lattice gauge theories and driven quantum many-body systems. Final-year student at PES University, Bengaluru."
 
 export const metadata: Metadata = {
-  title: "Machiraju Karthikeya | Quantum Simulation",
-  description:
-    "Undergraduate researcher in computational quantum physics. Quantum simulation of lattice gauge theories, non-equilibrium many-body dynamics, and open quantum systems. PES University.",
-  keywords: [
-    "quantum simulation",
-    "lattice gauge theory",
-    "non-equilibrium quantum dynamics",
-    "Floquet time crystals",
-    "open quantum systems",
-    "photonic entanglement",
-    "many-body physics",
-    "QuTiP",
-    "Cirq",
-    "quantum computing research",
-  ],
-  authors: [{ name: "Machiraju Karthikeya" }],
-  creator: "Machiraju Karthikeya",
+  metadataBase: new URL("https://0shunya0.github.io"),
+  title: "Karthikeya Machiraju, quantum simulation",
+  description,
+  referrer: "strict-origin-when-cross-origin",
+  authors: [{ name: "Karthikeya Machiraju" }],
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    title: "Machiraju Karthikeya | Quantum Simulation",
-    description:
-      "Undergraduate researcher: quantum simulation of lattice gauge theories and non-equilibrium quantum dynamics.",
+    title: "Karthikeya Machiraju, quantum simulation",
+    description,
+    url: "./",
+    images: [{ url: "/preview.jpg", width: 1200, height: 630, alt: "A chalk drawing of an electric field string breaking, next to the name Karthikeya Machiraju" }],
   },
+  twitter: { card: "summary_large_image" },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = { themeColor: "#10141c" }
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`dark antialiased ${inter.variable} ${jetbrainsMono.variable} ${patrickHandSC.variable} ${caveat.variable} ${merriweather.variable}`}
-    >
-      <body className="bg-background text-foreground overflow-x-hidden">
+    <html lang="en">
+      {/* browser extensions such as Grammarly add attributes to <body> before React starts */}
+      <body suppressHydrationWarning>
         {children}
-        {enableAnalytics && (
-          <Script
-            src="https://cloud.umami.is/script.js"
-            data-website-id={umamiWebsiteId}
-            strategy="afterInteractive"
-          />
+        {process.env.NODE_ENV === "production" && (
+          <Script src="https://cloud.umami.is/script.js" data-website-id={umamiWebsiteId} data-domains="0shunya0.github.io" strategy="afterInteractive" />
         )}
       </body>
     </html>

@@ -1,21 +1,11 @@
-import path from 'path'
-import { fileURLToPath } from 'url'
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: 'export',
-  outputFileTracingRoot: __dirname,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
+export default {
+  output: "export",
+  outputFileTracingRoot: path.dirname(fileURLToPath(import.meta.url)),
+  images: { unoptimized: true },
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 }
-
-export default nextConfig
