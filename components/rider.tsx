@@ -29,7 +29,7 @@ export function Rider() {
 
     const size = () => {
       const small = window.innerWidth < 720
-      return { scale: small ? 0.041 : 0.057, h: small ? 78 : 106, road: small ? 11 : 14 }
+      return { scale: small ? 0.041 : 0.057, h: small ? 92 : 124, road: small ? 11 : 14 }
     }
     const goal = () => {
       const { scale } = size()

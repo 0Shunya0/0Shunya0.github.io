@@ -126,8 +126,8 @@ const PILLAR: [number, number][] = [
   [70, 13.4], [71.5, 11.6], [73, 11.2], [74, 13.4], [76, 13.4], [77, 11.5],
 ]
 
-/** Elevation of a lathe-turned soapstone pillar. */
-export function pillar(c: C, x: number, top: number, h: number) {
+/** Elevation of a lathe-turned soapstone pillar, turned about its axis by `turn` radians. */
+export function pillar(c: C, x: number, top: number, h: number, turn = 0) {
   const u = h / 100
   const Y = (v: number) => top + v * u
   // smooth the turned profile
@@ -170,40 +170,57 @@ export function pillar(c: C, x: number, top: number, h: number) {
   c.fillStyle = CHALK.white
   for (const v of [22, 47.4, 70]) {
     const r = at(v)
-    for (let i = -7; i <= 7; i++) {
-      const a = (i / 8) * 1.45
+    for (let i = 0; i < 34; i++) {
+      const a = (i / 34) * TAU + turn
+      if (Math.cos(a) < 0.12) continue
       c.beginPath()
       c.arc(x + Math.sin(a) * r, Y(v) + Math.cos(a) * r * 0.1 - u * 0.9, u * 0.42 * Math.cos(a) + 0.35, 0, TAU)
       c.fill()
     }
   }
-  // capital and base stay square
+  // capital and base stay square: draw the one or two faces turned towards us
+  const faces = [0, 1, 2, 3].map((i) => turn + (i * Math.PI) / 2).filter((a) => Math.cos(a) > 0.02)
+  const corner = (a: number, w: number) => x + w * u * Math.SQRT2 * Math.sin(a)
   const slab = (v: number, t: number, w: number, tone = 0.18) => {
-    c.globalAlpha = tone
-    c.fillRect(x - w * u, Y(v), w * 2 * u, t * u)
-    c.globalAlpha = 1
     c.lineWidth = Math.max(1.5, u * 0.42)
-    c.strokeRect(x - w * u, Y(v), w * 2 * u, t * u)
+    for (const a of faces) {
+      const l = corner(a - Math.PI / 4, w)
+      const r = corner(a + Math.PI / 4, w)
+      c.globalAlpha = tone * Math.max(0.25, Math.cos(a + 0.5) * 1.14)
+      c.fillRect(l, Y(v), r - l, t * u)
+      c.globalAlpha = 1
+      c.strokeRect(l, Y(v), r - l, t * u)
+    }
   }
   slab(0, 3.6, 25)
-  for (const e of [-1, 1]) {
+  for (let i = 0; i < 4; i++) {
+    const a = turn + Math.PI / 4 + (i * Math.PI) / 2
+    if (Math.cos(a) < -0.02) continue
     c.beginPath()
-    c.moveTo(x + e * 24 * u, Y(3.6))
-    c.bezierCurveTo(x + e * 24 * u, Y(8.4), x + e * 17 * u, Y(6), x + e * 15.5 * u, Y(9))
+    c.moveTo(corner(a, 24), Y(3.6))
+    c.bezierCurveTo(corner(a, 24), Y(8.4), corner(a, 17), Y(6), corner(a, 15.5), Y(9))
     c.stroke()
-    curl(c, x + e * 20.3 * u, Y(5.6), 1.35 * u, e > 0 ? 0 : Math.PI, 1.2, e > 0 ? 1 : -1)
+    // the scroll shows in profile, and closes up as its corner comes to the front
+    const side = Math.sin(a)
+    if (Math.abs(side) > 0.35) curl(c, corner(a, 20.3), Y(5.6), 1.35 * u * Math.min(1, Math.abs(side) * 1.42), side > 0 ? 0 : Math.PI, 1.2, side > 0 ? 1 : -1)
   }
   slab(77, 15, 13.5)
   slab(92, 3.4, 16.5)
   slab(95.4, 4.6, 20)
-  c.lineWidth = Math.max(1, u * 0.28)
-  lotus(c, x, Y(84.5), 1.6 * u, 5.6 * u, 8)
-  c.beginPath()
-  c.arc(x, Y(84.5), 6.5 * u, 0, TAU)
-  c.stroke()
-  c.beginPath()
-  c.arc(x, Y(84.5), 0.9 * u, 0, TAU)
-  c.fill()
+  for (const a of faces) {
+    c.save()
+    c.translate(x + 13.5 * u * Math.sin(a), Y(84.5))
+    c.scale(Math.cos(a), 1)
+    c.lineWidth = Math.max(1, u * 0.28)
+    lotus(c, 0, 0, 1.6 * u, 5.6 * u, 8)
+    c.beginPath()
+    c.arc(0, 0, 6.5 * u, 0, TAU)
+    c.stroke()
+    c.beginPath()
+    c.arc(0, 0, 0.9 * u, 0, TAU)
+    c.fill()
+    c.restore()
+  }
 }
 
 /** A one-row kolam: two lines woven around a row of dots, closed at the ends. */

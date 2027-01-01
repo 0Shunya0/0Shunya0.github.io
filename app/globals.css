@@ -1,3 +1,11 @@
+/* headings: Yatra One recut with an Indian pen's taper (scripts/taperfont.py) */
+@font-face {
+  font-family: "Shunya Taper";
+  src: url("./fonts/shunya-taper.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0-2FF, U+2000-206F, U+2190-22FF;
+}
+
 :root {
   --board: #10141c;
   --white: #eef2f7;
@@ -7,8 +15,7 @@
   --blue: #a9d2f5;
   --pink: #f0939f;
   --amber: #f0bd62;
-  /* headings: reed-pen letters, after the lettering in Jain manuscripts */
-  --letter: Jaini, "Akaya Telivigala", "Akaya Kanadaka", Kalam, cursive;
+  --letter: "Shunya Taper", "Yatra One", "Akaya Telivigala", "Anek Kannada", sans-serif;
   --hand: Kalam, "Alegreya Sans", cursive;
   --text: "Alegreya Sans", "Gill Sans", sans-serif;
   --edge: clamp(1.25rem, 5vw, 5rem);
@@ -114,10 +121,10 @@ a:hover {
 
 /* text fades out above the road instead of running behind the bike */
 .ledge.road {
-  --h: 128px;
+  --h: 136px;
   background:
     linear-gradient(#8b97a8 0 1px, #465264 2px, #283140 9px, #0c1017 14px) bottom / 100% var(--road) no-repeat,
-    linear-gradient(#10141c00, #10141cf5 30%, #10141c 42%);
+    linear-gradient(#10141c00, #10141cf5 18%, #10141c 30%);
 }
 
 .rider,
@@ -213,7 +220,8 @@ a:hover {
   position: relative;
   font-family: var(--letter);
   font-weight: 400;
-  word-spacing: 0.11em;
+  letter-spacing: -0.012em;
+  word-spacing: 0.03em;
   text-wrap: balance;
 }
 
@@ -232,28 +240,23 @@ a:hover {
 }
 
 h1.chalk-text {
-  font-size: clamp(3.9rem, 8.4vw, 8rem);
-  line-height: 0.88;
+  font-size: clamp(3.05rem, 6.5vw, 6.25rem);
+  line-height: 1.02;
 }
 
 h1.page-title {
-  font-size: clamp(3.5rem, 6.4vw, 5.75rem);
+  font-size: clamp(2.7rem, 4.9vw, 4.5rem);
+  line-height: 1.1;
 }
 
 h2.chalk-text {
-  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
-  line-height: 1;
+  font-size: clamp(1.95rem, 3.2vw, 2.85rem);
+  line-height: 1.15;
 }
 
 h3.chalk-text {
-  font-size: 2.05rem;
-  line-height: 1.05;
-}
-
-.script {
-  --chalk: #9cc7f0;
-  font-size: 2.5rem;
-  line-height: 1.3;
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
 .titled {
@@ -263,12 +266,7 @@ h3.chalk-text {
   gap: 0.25rem 1.5rem;
 }
 
-.titled .script {
-  font-size: clamp(2rem, 3.2vw, 2.9rem);
-  line-height: 1.2;
-}
-
-/* Kannada lettering: masthead, pen and film poster (components/lettering.tsx) */
+/* drawn lettering in Kannada, Devanagari and Telugu (components/lettering.tsx) */
 .lettering {
   position: relative;
   max-width: none;
@@ -297,6 +295,22 @@ h3.chalk-text {
   visibility: hidden;
 }
 
+.lettering.nataraja {
+  width: min(85%, 21rem);
+}
+
+.void > div > .lettering {
+  margin-top: 2rem;
+}
+
+.lettering.katha {
+  width: 13rem;
+}
+
+.lettering.rudra {
+  width: 11rem;
+}
+
 .lettering.hoysala {
   width: min(100%, 46rem);
   margin-bottom: 1.75rem;
@@ -307,13 +321,24 @@ h3.chalk-text {
   margin-top: 4rem;
 }
 
-.lettering.tippani {
-  width: min(100%, 21rem);
-  margin-left: clamp(0rem, 1.5vw, 1.5rem);
+.titled .lettering {
+  margin-bottom: 0.6rem;
 }
 
-.lettering.sangita {
-  width: min(80%, 22rem);
+.lettering.tippani {
+  width: min(100%, 21rem);
+}
+
+.lettering.parishodhana {
+  width: min(100%, 20rem);
+}
+
+.lettering.sutra {
+  width: 11rem;
+}
+
+.lettering.kavitvam {
+  width: min(84%, 23.2rem);
   justify-self: center;
 }
 
@@ -325,7 +350,8 @@ h3.chalk-text {
 }
 
 .zeros h2.chalk-text {
-  font-size: clamp(2.6rem, 6.4vw, 5.75rem);
+  font-size: clamp(2rem, 6.4vw, 5.25rem);
+  font-weight: 400;
   line-height: 1.35;
   word-spacing: 0.22em;
 }
@@ -443,7 +469,7 @@ nav .mark:hover span {
 }
 
 .chalk-box {
-  font: 400 1.65rem/1 var(--letter);
+  font: 400 1.25rem/1.1 var(--letter);
   text-decoration: none;
   color: var(--board);
   background: var(--white);
@@ -733,7 +759,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .background dt {
-  font: 400 1.6rem/1.2 var(--letter);
+  font: 400 1.3rem/1.25 var(--letter);
   color: var(--blue);
 }
 
@@ -844,14 +870,35 @@ input[type="range"]::-moz-range-thumb {
   margin-top: 1.1rem;
 }
 
+.temple canvas {
+  display: block;
+  width: 100%;
+  height: clamp(27rem, 46vw, 41rem);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.temple canvas:active {
+  cursor: grabbing;
+}
+
 .plan canvas {
   height: clamp(20rem, 42vw, 36rem);
 }
 
+/* wider than its column, so the corners have room as it turns */
 .pillar {
   display: block;
-  width: 100%;
+  width: 136%;
+  max-width: none;
+  margin-inline: -18%;
   height: clamp(22rem, 44vw, 40rem);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.pillar:active {
+  cursor: grabbing;
 }
 
 .spaced {
@@ -870,9 +917,26 @@ input[type="range"]::-moz-range-thumb {
   height: clamp(13.5rem, 46vw, 36rem);
 }
 
+.parked.turns canvas {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.parked.turns canvas:active {
+  cursor: grabbing;
+}
+
 .parked .controls {
   margin-top: 0.5rem;
   gap: 0.75rem;
+}
+
+.parked .controls span {
+  align-self: center;
+  color: var(--dust);
+  font: 400 1.1rem/1.3 var(--hand);
 }
 
 .reading {
@@ -888,8 +952,85 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .shelf {
+  position: relative;
+}
+
+.shelf canvas {
   display: block;
   width: 100%;
+}
+
+.shelf button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* the book you picked, lying open */
+.open-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 37rem);
+  min-height: 11.5rem;
+  margin-top: 1.25rem;
+  scroll-margin-bottom: 7rem;
+}
+
+.open-book canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.open-book p {
+  position: relative;
+  align-self: center;
+  padding: 1.6rem 1.9rem 1.9rem;
+  font: 400 1.15rem/1.4 var(--hand);
+}
+
+.open-book strong {
+  display: block;
+  font: 700 1.4rem/1.2 var(--hand);
+  margin-bottom: 0.4rem;
+}
+
+.open-book p:first-of-type {
+  transform-origin: 100% 50%;
+}
+
+@media (max-width: 560px) {
+  .open-book {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .open-book p {
+    padding: 1.5rem 0.9rem 1.9rem 1.1rem;
+    font-size: 1.05rem;
+  }
+
+  .open-book strong {
+    font-size: 1.2rem;
+  }
+}
+
+.open-book p + p {
+  transform-origin: 0 50%;
+}
+
+.open-book p {
+  animation: page 0.45s ease-out;
+}
+
+@keyframes page {
+  from {
+    transform: scaleX(0.1);
+    opacity: 0;
+  }
 }
 
 /* Research page */
@@ -1006,6 +1147,11 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 60rem) {
+  .pillar {
+    width: 100%;
+    margin-inline: 0;
+  }
+
   .brief > div {
     display: contents;
   }
@@ -1052,7 +1198,7 @@ input[type="range"]::-moz-range-thumb {
 
 @media (max-width: 719px) {
   .ledge.road {
-    --h: 96px;
+    --h: 102px;
     --road: 11px;
   }
 
@@ -1096,7 +1242,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  nav .mark span {
+  nav .mark span,
+  .open-book p {
     animation: none;
   }
 

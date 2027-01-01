@@ -36,9 +36,10 @@ void main(){
   float beam = 0.;
   if(uLamp.z > .002){
     vec2 d = p - uLamp.xy;
+    d.x *= sign(uLamp.w); // a negative reach shines to the left
     float along = max(d.x, 1.);
     float off = (d.y - along*.045)/(along*.30 + 26.);
-    beam = uLamp.z * smoothstep(-6.,40.,d.x) * exp(-off*off*1.5) * exp(-along/uLamp.w);
+    beam = uLamp.z * smoothstep(-6.,40.,d.x) * exp(-off*off*1.5) * exp(-along/abs(uLamp.w));
     col += vec3(1.,.72,.36)*beam*(.085 + .20*dust + .10*n1(p*.7));
   }
   col += g.rgb * (.085+.15*keep+.22*beam) * pits;

@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
+import { Bike3D } from "@/components/bike-3d"
 import { ChalkText } from "@/components/chalk-text"
 import { Frieze } from "@/components/frieze"
 import { Lettering } from "@/components/lettering"
 import { Nataraja } from "@/components/nataraja"
 import { Nav } from "@/components/nav"
-import { ParkedBike } from "@/components/parked-bike"
 import { Shelf } from "@/components/shelf"
 import { Slate } from "@/components/slate"
-import { Pillar, StarPlan } from "@/components/star-plan"
+import { Pillar } from "@/components/star-plan"
+import { Temple } from "@/components/temple"
 import { PERSONAL } from "@/lib/content"
 
 export const metadata: Metadata = {
@@ -27,9 +28,7 @@ export default function Personal() {
               Outside research
             </ChalkText>
             <p className="lede">{PERSONAL.intro}</p>
-            <ChalkText as="p" className="script">
-              <span lang="sa">नटराज</span>
-            </ChalkText>
+            <Lettering word="nataraja" lang="sa" text="नटराज" />
             <p className="caption">{PERSONAL.bronze}</p>
           </div>
           <Nataraja />
@@ -40,44 +39,36 @@ export default function Personal() {
           <ChalkText>How the temples were drawn</ChalkText>
         </div>
         <div className="stone">
-          <StarPlan />
+          <Temple />
           <Pillar />
           <div>
             <p>{PERSONAL.plan}</p>
+            <p>{PERSONAL.tower}</p>
             <p>{PERSONAL.pillar}</p>
           </div>
         </div>
         <div className="titled spaced">
           <ChalkText>Rudra</ChalkText>
-          <ChalkText as="p" className="script">
-            <span lang="te">రుద్ర</span>
-          </ChalkText>
+          <Lettering word="rudra" lang="te" text="రుద్ర" shadow />
         </div>
         <div className="garage">
-          <ParkedBike />
+          <Bike3D />
           <p className="lede">{PERSONAL.bike}</p>
         </div>
         <div className="titled spaced">
           <ChalkText>What I read</ChalkText>
-          <ChalkText as="p" className="script">
-            <span lang="sa">कथा</span>
-          </ChalkText>
+          <Lettering word="katha" lang="sa" text="कथा" shadow />
         </div>
         <p className="lede under">{PERSONAL.reading}</p>
         <div className="reading">
-          <Shelf titles={PERSONAL.shelf} />
+          <Shelf books={PERSONAL.shelf} />
         </div>
         <div className="music spaced">
           <div>
-            <div className="titled">
-              <ChalkText>Music and poetry</ChalkText>
-              <ChalkText as="p" className="script">
-                <span lang="te">కవిత్వం</span>
-              </ChalkText>
-            </div>
+            <ChalkText>Music and poetry</ChalkText>
             <p className="lede under">{PERSONAL.music}</p>
           </div>
-          <Lettering word="sangita" text="ಸಂಗೀತ" shadow />
+          <Lettering word="kavitvam" lang="te" text="కవిత్వం" shadow />
         </div>
         <div className="zeros spaced">
           <ChalkText>

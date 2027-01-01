@@ -48,12 +48,14 @@ void main(){
   gl_FragColor = vec4(n.xy, vD, kind);
 }`
 
-const CHALK_FRAG = `${TOOTH}
+export const CHALK_FRAG = `${TOOTH}
 uniform sampler2D uSurf;
 uniform vec2 uSize, uOrigin;
-uniform float uDpr, uReveal;
+uniform float uDpr, uReveal, uPx, uGlow;
 vec4 at(vec2 px){ return texture2D(uSurf, px/uSize); }
 vec3 nrm(vec4 s){ return vec3(s.xy, sqrt(max(0., 1.-dot(s.xy,s.xy)))); }
+// the ground gets no outline of its own
+float solid(float w){ return abs(w-1.6) < .05 ? 0. : w; }
 void main(){
   vec2 f = gl_FragCoord.xy;
   vec2 p = vec2(f.x, uSize.y-f.y)/uDpr + uOrigin;
@@ -61,19 +63,21 @@ void main(){
   vec4 s = at(f);
   vec3 n = nrm(s);
   // where the surface turns or steps back, a hand would draw a line
-  float line = 0., kind = s.w;
+  float line = 0., me = solid(s.w), kind = me;
   for(int i=0;i<8;i++){
     float a = float(i)*.7854;
-    vec4 q = at(f + vec2(cos(a),sin(a))*1.05*uDpr);
-    kind = max(kind, q.w);
-    float step_ = (q.w < .5) != (s.w < .5) ? 1. : 0.;
-    if(q.w > .5 && s.w > .5){
-      step_ = smoothstep(.014, .04, q.z - s.z);
+    vec2 dir = vec2(cos(a),sin(a));
+    vec4 q = at(f + dir*1.05*uDpr);
+    float it = solid(q.w);
+    kind = max(kind, it);
+    float step_ = (it < .5) != (me < .5) ? 1. : 0.;
+    if(it > .5 && me > .5){
+      step_ = smoothstep(.014, .04, q.z - s.z - uPx*1.05*uDpr*dot(dir, n.xy)/max(n.z, .06));
       step_ = max(step_, .85*smoothstep(.22, .62, 1.-dot(nrm(q), n)));
     }
     line = max(line, step_);
   }
-  if(kind < .5) discard;
+  if(max(kind, s.w) < .5) discard;
   float t = tooth(p);
   float on = step(.5, s.w);
   vec3 L = normalize(vec3(-.46,.52,.80));
@@ -81,6 +85,15 @@ void main(){
   float rim = pow(1.-n.z, 2.5)*max(0., dot(n.xy, vec2(.8,.25)));
   float fillIn = max(0., dot(n, normalize(vec3(.55,.05,.85))));
   float tone = on*(.05 + .72*pow(lit,1.7) + .16*pow(fillIn,3.) + .30*rim);
+  // what it is made of, kept in the fraction: .1 chrome, .25 black paint, .4 rubber
+  float mat = fract(s.w);
+  if(on > .5 && mat > .05){
+    float spec = max(0., 2.*dot(n,L)*n.z - L.z);
+    if(mat < .18) tone = .05 + .42*pow(lit,1.3) + .75*pow(spec,7.) + .34*smoothstep(.45,.75,n.y) + .2*rim;
+    else if(mat < .33) tone = .02 + .17*lit + .95*pow(spec,16.) + .42*rim;
+    else if(mat < .5) tone = .015 + .20*pow(lit,1.4) + .22*rim;
+    else tone = .24; // ground: a few strokes
+  }
   // the side of the stick, dragged one way
   vec2 h = vec2(p.x*.77+p.y*.64, p.y*.77-p.x*.64);
   float drag = n1(vec2(h.x*.035, h.y*.55))*.55 + t*.45;
@@ -90,6 +103,9 @@ void main(){
   vec3 col = mix(patina, white, clamp(lit*1.25+line*.25, 0., 1.));
   if(kind > 1.5) col = mix(patina, white, .25+.5*lit);
   if(kind > 2.5) { col = mix(vec3(.93,.46,.30), amber, clamp(lit*1.3+.25,0.,1.)); fill = max(fill, on*.34*smoothstep(.2,.7,1.-t)); }
+  if(kind > 3.9) col = mix(vec3(.62,.27,.33), vec3(.96,.62,.67), clamp(lit*1.2+.2,0.,1.));
+  // a lamp: bare chalk when it is off, full amber when it is on
+  if(kind > 4.9) { col = mix(vec3(.72,.80,.90), vec3(1.,.80,.46), uGlow); fill = max(fill*(1.-uGlow), on*uGlow*(.82+.18*t)); }
   float a = clamp(fill*.92 + ink*(.80-.35*fill), 0., 1.);
   // drawn from the ground up
   float y = 1.-gl_FragCoord.y/uSize.y;
@@ -99,7 +115,7 @@ void main(){
   gl_FragColor = vec4(col*a + vec3(.056,.069,.098)*(1.-a)*on*show*.9, max(a, on*show*.9));
 }`
 
-const plain = "void main(){ gl_Position = vec4(position.xy, 0., 1.); }"
+export const plain = "void main(){ gl_Position = vec4(position.xy, 0., 1.); }"
 
 export class NatarajaScene {
   private renderer: WebGLRenderer
@@ -116,6 +132,8 @@ export class NatarajaScene {
     uOrigin: { value: new Vector2(0, 0) },
     uDpr: { value: 1 },
     uReveal: { value: 0 },
+    uPx: { value: 0 },
+    uGlow: { value: 0 },
   }
   private raf = 0
   private last = 0

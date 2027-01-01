@@ -7,11 +7,11 @@
     "build": "next build && node scripts/csp.mjs"
   },
   "dependencies": {
-    "@fontsource/akaya-kanadaka": "^6.0.1",
     "@fontsource/akaya-telivigala": "^6.0.1",
     "@fontsource/alegreya-sans": "^6.0.3",
-    "@fontsource/jaini": "^6.0.1",
+    "@fontsource/anek-kannada": "^6.0.0",
     "@fontsource/kalam": "^6.0.0",
+    "@fontsource/yatra-one": "^6.0.0",
     "next": "^16.5.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

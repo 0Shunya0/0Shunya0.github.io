@@ -28,11 +28,14 @@ Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.y
 - `lib/physics.ts`: exact state-vector dynamics. The lattice Schwinger model (18 sites, second-order Trotter) and a disordered kicked Ising ring (10 spins).
 - `lib/chalk.ts`: one shared WebGL context that turns any flat drawing into chalk on slate.
 - `components/slate.tsx`: the board shader, and the chalk visitors draw with.
-- `lib/bike.ts`: the bike, drawn in millimetres. `components/rider.tsx` rides it along the ledge as you scroll the Personal page, and `components/parked-bike.tsx` is the big one with the working headlight.
+- `lib/bike.ts`: the bike, drawn in millimetres. `components/rider.tsx` rides it along the ledge as you scroll the Personal page, and `components/parked-bike.tsx` is the flat drawing shown where 3D does not work.
+- `lib/bike-model.ts`: the same bike in 3D, built part by part in code. `lib/bike-scene.ts` draws it in chalk and `components/bike-3d.tsx` adds the headlight and the engine sound.
+- `components/shelf.tsx`: the bookshelf. The books and their one-line descriptions are in `lib/content.ts`.
 - `lib/engine.ts`: the engine sound, built from the firing order of a 270-degree twin. Plays only on a click.
-- `components/chalk-text.tsx`: headings stay real, selectable text, with chalk letters drawn over them. The letters are [Jaini](https://github.com/EkType/Jaini), a reed-pen face by Ek Type.
-- `components/lettering.tsx`: the Kannada lettering, in three hands. The shapes in `lib/lettering.json` are drawn by `scripts/lettering.py`, starting from open fonts.
+- `components/chalk-text.tsx`: headings stay real, selectable text, with chalk letters drawn over them. The letters are [Yatra One](https://fonts.google.com/specimen/Yatra+One), whose English is built from Devanagari strokes, recut by `scripts/taperfont.py` so every stroke starts heavy and ends sharp. Each word hangs from a headline, as in Devanagari.
+- `components/lettering.tsx`: the large Telugu, Kannada and Devanagari words, one script to a section, with a creeper under the Telugu and Kannada. The shapes in `lib/lettering.json` are drawn by `scripts/lettering.py`, starting from open fonts.
 - `lib/carving.ts`: star plans, turned pillars and scroll friezes, drawn from rules after Hoysala stone.
+- `lib/temple-scene.ts`: the Hoysala shrine on the Personal page, built in code from its star plan. Change the number of squares and the whole tower follows.
 - `lib/nataraja-scene.ts`: the bronze on the Personal page, redrawn in chalk for every angle. Its model, `public/nataraja.bin`, is built by `scripts/nataraja.py`.
 
 Without WebGL the site falls back to plain lettering. It respects reduced-motion settings.

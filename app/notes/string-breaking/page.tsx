@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { ChalkPlot, type Axis, type Series } from "@/components/chalk-plot"
 import { ChalkText } from "@/components/chalk-text"
+import { Lettering } from "@/components/lettering"
 import { Nav } from "@/components/nav"
 import { Slate } from "@/components/slate"
 import { StringBoard } from "@/components/string-board"
@@ -63,9 +64,12 @@ export default function StringBreaking() {
       <article className="board last notes note">
         <Slate />
         <Nav />
-        <ChalkText as="h1" className="page-title">
-          Breaking a string in your browser
-        </ChalkText>
+        <div className="titled">
+          <ChalkText as="h1" className="page-title">
+            Breaking a string in your browser
+          </ChalkText>
+          <Lettering word="sutra" lang="sa" text="सूत्र" />
+        </div>
         <p className="lede">
           Pull two opposite charges apart in one dimension and the electric field between them can&rsquo;t spread out. It
           stays a string, and its energy grows with its length. At some point it is cheaper to make a new pair of charges in

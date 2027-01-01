@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { ChalkText } from "@/components/chalk-text"
+import { Lettering } from "@/components/lettering"
 import { Nav } from "@/components/nav"
 import { Shelf } from "@/components/shelf"
 import { Slate } from "@/components/slate"
@@ -16,9 +17,12 @@ export default function Research() {
       <section className="board last notes">
         <Slate />
         <Nav />
-        <ChalkText as="h1" className="page-title">
-          Research in one page
-        </ChalkText>
+        <div className="titled">
+          <ChalkText as="h1" className="page-title">
+            Research in one page
+          </ChalkText>
+          <Lettering word="parishodhana" lang="te" text="పరిశోధన" />
+        </div>
         <p className="lede">{RESEARCH.lede}</p>
         <p className="open">Looking for PhD opportunities starting in Fall 2027.</p>
         <p className="actions">
@@ -101,7 +105,7 @@ export default function Research() {
             <ChalkText>How I got to physics</ChalkText>
             <p>{RESEARCH.path}</p>
             <p>On my desk:</p>
-            <Shelf titles={RESEARCH.desk} />
+            <Shelf books={RESEARCH.desk} />
           </section>
           </div>
         </div>

@@ -78,11 +78,11 @@ void main(){
   vec2 px = vec2(gl_FragCoord.x, uSize.y-gl_FragCoord.y);
   vec2 uv = px/uSize;
   vec2 p = px/uDpr + uOrigin;
-  vec2 wob = (vec2(n1(p*.16), n1(p*.16+50.))-.5)*1.1*uDpr/uSize;
+  vec2 wob = (vec2(n1(p*.16), n1(p*.16+50.))-.5)*.5*uDpr/uSize;
   vec4 m = texture2D(uMask, uv+wob);
   vec3 col = m.a > .004 ? m.rgb/m.a : vec3(.93,.95,.97);
   float t = tooth(p);
-  float a = pow(m.a,.6) * smoothstep(t-.19, t+.15, m.a*.9);
+  float a = pow(m.a,.6) * smoothstep(t-.24, t+.12, m.a);
   float h = 0.; vec3 hc = vec3(0.);
   for(int i=0;i<8;i++){
     float an = float(i)*.785;

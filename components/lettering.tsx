@@ -7,19 +7,31 @@ import words from "@/lib/lettering.json"
 const PAD = 24
 
 /**
- * Kannada lettering drawn for this site (scripts/lettering.py), written in chalk.
+ * Lettering drawn for this site (scripts/lettering.py), written in chalk. Telugu and Kannada words
+ * stand on a creeper; Devanagari already hangs from its own headline.
  * The plain drawing underneath stays visible without JavaScript.
  */
-export function Lettering({ word, text, shadow = false }: { word: keyof typeof words; text: string; shadow?: boolean }) {
+export function Lettering({
+  word,
+  text,
+  lang = "kn",
+  shadow = false,
+}: {
+  word: keyof typeof words
+  text: string
+  lang?: "kn" | "sa" | "te"
+  shadow?: boolean
+}) {
   const box = useRef<HTMLParagraphElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const { w, h, d } = words[word]
+  const { w, h, d, v = "" }: { w: number; h: number; d: string; v?: string } = words[word]
 
   useEffect(() => {
     const host = box.current!
     const out = canvas.current!
     const mask = document.createElement("canvas")
     const shape = new Path2D(d)
+    const vine = new Path2D(v)
     let raf = 0
     let shown = reducedMotion()
 
@@ -57,6 +69,7 @@ export function Lettering({ word, text, shadow = false }: { word: keyof typeof w
       }
       c.fillStyle = CHALK.blue
       c.fill(shape)
+      c.fill(vine)
       chalk(mask, out, dpr, [base.left, base.top + window.scrollY])
     }
 
@@ -89,13 +102,14 @@ export function Lettering({ word, text, shadow = false }: { word: keyof typeof w
       io.disconnect()
       ro.disconnect()
     }
-  }, [d, w, h, shadow])
+  }, [d, v, w, h, shadow])
 
   return (
     <p ref={box} className={`lettering ${word}`}>
-      <span lang="kn">{text}</span>
+      <span lang={lang}>{text}</span>
       <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
         <path d={d} />
+        {v && <path d={v} />}
       </svg>
       <canvas ref={canvas} aria-hidden="true" style={{ left: -PAD, top: -PAD }} />
     </p>
